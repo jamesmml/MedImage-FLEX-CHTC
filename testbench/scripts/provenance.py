@@ -8,6 +8,8 @@ import math
 import platform
 import sys
 
+from scripts.runtime_metadata import collect_hardware_metadata
+
 
 PACKAGE_DISTRIBUTIONS = {
     "cxr_foundation": ("cxr-foundation",),
@@ -98,9 +100,10 @@ def _distribution_version(candidates):
 def build_run_provenance(config):
     """Return compact code, configuration, and runtime metadata for one run."""
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "config_canonical_sha256": canonical_json_sha256(config),
+        "hardware": collect_hardware_metadata(),
         "runtime": {
             "python_version": platform.python_version(),
             "python_implementation": platform.python_implementation(),

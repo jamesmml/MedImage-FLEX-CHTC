@@ -61,3 +61,12 @@ ordered sample-ID hashes remain separate because they document embedding row ord
 Results also record a canonical configuration SHA-256, Git commit and separate
 tracked/untracked-worktree state, Python runtime, platform, and relevant package
 versions.
+
+Runs also capture rootless hardware and execution metadata for defensible runtime
+reporting: process-visible CPU and memory resources, optional GPU inventory,
+framework-observed device evidence, cache status, embedding throughput, and peak
+memory when supported. Missing HPC/container interfaces are recorded as unavailable
+rather than treated as evidence of CPU or GPU execution.
+The frozen manifest cohort is applied before image decoding and inference; embedding
+timing separately records computation, cache reads, cache writes, and overhead.
+Repeated K-means sample assignments are saved as validated compressed artifacts.
