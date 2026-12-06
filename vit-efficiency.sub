@@ -1,0 +1,31 @@
+# One matched Condor allocation per dataset: frozen first, then full fine-tuning.
+
+universe = container
+container_image = docker://bucky/medimage-flex-bucky-model:v1
+executable = ./execute-vit-efficiency.sh
+arguments = full $(dataset)
+
+# Replace the placeholder or use your usual secure token injection method.
+environment = "HF_TOKEN=hf_XXXXXXXXXXXXXXXXXXXXXXX;CONDOR_CLUSTER_ID=$(Cluster);CONDOR_PROCESS_ID=$(Process)"
+
+log = vit_efficiency_$(dataset)_$(Cluster)_$(Process).log
+error = vit_efficiency_$(dataset)_$(Cluster)_$(Process).err
+output = vit_efficiency_$(dataset)_$(Cluster)_$(Process).out
+
+should_transfer_files = YES
+transfer_input_files = ./testbench, ./execute-vit-efficiency.sh, osdf:///chtc/staging/b/bucky/datasets.zip
+transfer_output_files = vit_efficiency_results, vit_efficiency_manifests
+when_to_transfer_output = ON_EXIT_OR_EVICT
+
+request_gpus = 1
++GPUJobLength = "long"
+gpus_minimum_capability = 8.0
+gpus_maximum_capability = 9.0
+request_cpus = 8
+request_memory = 128GB
+request_disk = 150GB
+
+queue dataset from (
+    ham10000
+    chexpert
+)

@@ -1,0 +1,28 @@
+{
+  "model_id": "google/vit-base-patch16-224-in21k",
+  "datasets": ["ham10000", "chexpert"],
+  "output_dir": "vit_efficiency_results",
+  "manifest_dir": "vit_efficiency_manifests",
+  "max_samples": 5000,
+  "sample_seed": 42,
+  "fold_seed": 42,
+  "evaluation_seed": 42,
+  "outer_folds": 5,
+  "chexpert_uncertainty_policy": "finding_specific",
+  "frozen": {
+    "batch_size": 32,
+    "num_workers": 4,
+    "probe_trials": 15
+  },
+  "finetune": {
+    "train_batch_size": 32,
+    "eval_batch_size": 64,
+    "num_workers": 4,
+    "learning_rates": [1e-5, 3e-5, 1e-4],
+    "weight_decays": [0.01],
+    "max_epochs": 20,
+    "early_stopping_patience": 3,
+    "gradient_clip_norm": 1.0,
+    "amp": true
+  }
+}
